@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Little World - Official Home</title>
+    <style>
+        body {
+            background-image: url(bg.jpg);
+            background-size: cover;        
+            background-position: center;   
+            background-attachment: fixed; 
+            font-family: 'Arial Black', Gadget, sans-serif;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .header-nav {
+            padding: 20px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+        }
+
+        .nav-btn {
+            background-color: black;
+            color: red;
+            width: 7.5rem;
+            height: 35px;
+            border: 2px solid red;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.4s;
+            font-weight: bolder;
+            font-size: 14px;
+        }
+
+        .nav-btn:hover {
+            background-color: red;
+            color: white;
+            box-shadow: 0px 0px 15px rgba(255, 0, 0, 0.6);
+        }
+
+        .hero-section {
+            text-align: center;
+        }
+
+        .hero-section h1 {
+            color: #fff;
+            font-size: 60px;
+            margin: 0;
+            text-shadow: 0px 0px 20px red, 0px 0px 10px rgba(0, 0, 0, 0.5);
+            letter-spacing: 3px;
+        }
+
+        .hero-section p {
+            color: #ccc;
+            font-family: Arial, sans-serif;
+            font-size: 18px;
+            margin-top: 10px;
+            letter-spacing: 1px;
+        }
+
+        .intro-card {
+            background-color: rgba(0, 0, 0, 0.75);
+            border: 2px solid red;
+            border-radius: 12px;
+            width: 400px;
+            margin: 40px auto 0 auto;
+            padding: 20px;
+            box-shadow: 0px 0px 15px rgba(255, 0, 0, 0.3);
+        }
+
+        .intro-card h3 {
+            color: red;
+            margin-top: 0;
+            font-size: 22px;
+        }
+
+        .intro-card p {
+            color: #fff;
+            font-size: 15px;
+            font-family: Arial, sans-serif;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        footer {
+            background-color: rgba(0, 0, 0, 0.8);
+            color: #777;
+            text-align: center;
+            padding: 15px 0;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            border-top: 2px solid red;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-nav">
+        <a href="about.html">
+            <button class="nav-btn">About Me</button>
+        </a>
+        <a href="login.html">
+            <button class="nav-btn">Login</button>
+        </a>
+    </div>
+
+    <div class="hero-section">
+        <h1>LITTLE World</h1>
+        <p>Welcome to the Ultimate World Zone</p>
+
+        <div class="intro-card">
+            <h3>About This World</h3>
+            <p>This is my digital space where I share my creative journey, gaming updates, and coding experiences. Explore around and enjoy the vibe!</p>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Little Gaming | All Rights Reserved. Created by Little.
+    </footer>
+
+</body>
+</html>

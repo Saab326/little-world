@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Little World - PUBG Achievements</title>
+    <style>
+        body {
+            background-color: #0b0c10; 
+            color: white;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 0;
+        }
+
+        .back-btn {
+            background-color: #9d4edd; 
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            transition: 0.3s;
+        }
+        .back-btn:hover {
+            background-color: white;
+            color: #9d4edd;
+            box-shadow: 0px 0px 15px rgba(157, 78, 221, 0.5);
+        }
+
+        .achieve-box {
+            background-color: rgba(31, 40, 51, 0.4);
+            border: 2px solid #9d4edd;
+            padding: 40px;
+            border-radius: 8px;
+            width: 480px;
+            text-align: center;
+            box-shadow: 0px 0px 25px rgba(157, 78, 221, 0.2);
+        }
+
+        h1 {
+            color: #9d4edd;
+            font-size: 30px;
+            letter-spacing: 2px;
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .input-group label {
+            color: #aaa;
+            font-size: 14px;
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .input-group input {
+            width: 95%;
+            padding: 10px;
+            border: 1px solid #9d4edd;
+            border-radius: 4px;
+            background-color: #1f2833;
+            color: white;
+            font-size: 15px;
+        }
+
+        .save-btn {
+            background-color: #9d4edd;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-bottom: 30px;
+        }
+        .save-btn:hover {
+            background-color: white;
+            color: #9d4edd;
+            box-shadow: 0px 0px 15px rgba(157, 78, 221, 0.4);
+        }
+
+        h3 {
+            color: #fff;
+            text-align: left;
+            border-bottom: 1px solid #333;
+            padding-bottom: 8px;
+            margin-top: 0;
+        }
+
+        .achieve-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .achieve-card {
+            background-color: #1f2833;
+            padding: 15px;
+            border-radius: 4px;
+            border-left: 4px solid #2ecc71; 
+            text-align: left;
+            position: relative;
+        }
+
+        .achieve-card h4 {
+            color: #2ecc71;
+            margin: 0 0 5px 0;
+            font-size: 18px;
+        }
+
+        .achieve-card p {
+            color: #ccc;
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .delete-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: #ff4d4d;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .delete-btn:hover {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="main.html">
+        <button class="back-btn">← Back to Panel</button>
+    </a>
+
+    <div class="achieve-box">
+        <h1>🏆 MY GAMING FEATS</h1>
+        
+        <div class="input-group">
+            <label>Achievement Title</label>
+            <input type="text" id="achTitle" placeholder="Enter Title Name">
+        </div>
+        
+        <div class="input-group">
+            <label>Details</label>
+            <input type="text" id="achDesc" placeholder="Enter Details">
+        </div>
+
+        <button class="save-btn" onclick="addAchievement()">Save Achievement</button>
+
+        <h3>📊 MY SAVED ACHIEVEMENTS:</h3>
+        <div class="achieve-list" id="listContainer"></div>
+    </div>
+
+    <script>
+        window.onload = function() {
+            displayAchievements();
+        }
+
+        function addAchievement() {
+            var titleInput = document.getElementById('achTitle');
+            var descInput = document.getElementById('achDesc');
+
+            if (titleInput.value.trim() === "" || descInput.value.trim() === "") {
+                alert("Please dono boxes mein details likhein!");
+                return;
+            }
+
+            var newAchievement = {
+                title: titleInput.value,
+                desc: descInput.value
+            };
+
+            var savedList = JSON.parse(localStorage.getItem('pubgAchievements')) || [];
+            savedList.push(newAchievement);
+            localStorage.setItem('pubgAchievements', JSON.stringify(savedList));
+
+            titleInput.value = "";
+            descInput.value = "";
+            displayAchievements();
+        }
+
+        function displayAchievements() {
+            var savedList = JSON.parse(localStorage.getItem('pubgAchievements')) || [];
+            var container = document.getElementById('listContainer');
+            container.innerHTML = ""; 
+
+            if (savedList.length === 0) {
+                container.innerHTML = "<p style='color:#555; font-size:14px; text-align:left;'>No achievements saved yet.</p>";
+                return;
+            }
+
+            savedList.forEach(function(item, index) {
+                container.innerHTML += `
+                    <div class="achieve-card">
+                        <h4>🥇 ${item.title}</h4>
+                        <p>${item.desc}</p>
+                        <button class="delete-btn" onclick="deleteAchievement(${index})">❌ Mitao</button>
+                    </div>
+                `;
+            });
+        }
+
+        function deleteAchievement(index) {
+            var savedList = JSON.parse(localStorage.getItem('pubgAchievements')) || [];
+            savedList.splice(index, 1); 
+            localStorage.setItem('pubgAchievements', JSON.stringify(savedList)); 
+            displayAchievements(); 
+        }
+    </script>
+
+</body>
+</html>

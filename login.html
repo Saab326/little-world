@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to login page</title>
+    <style>
+        body {
+            background-color: blue; 
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+
+        .home-btn {
+            background-color: black;
+            color: blue;
+            width: 120px;
+            height: 35px;
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.5s;
+            font-weight: 900;
+        }
+        .home-btn:hover {
+            background-color: black;
+            color: #fff;
+        }
+
+        .login-box {
+            background-color: black;
+            width: 300px;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            margin: 120px auto; 
+            box-shadow: 0px 0px 20px rgba(255, 0, 0, 0.2);
+        }
+
+        .login-box h2 {
+            color: red;
+            margin-top: 0;
+        }
+        .login-box label {
+            color: white;
+            display: block;
+            text-align: left;
+            margin-bottom: 5px;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 2px solid red;
+            border-radius: 6px;
+            background-color: #222;
+            color: #fff;
+        }
+
+        .submit-btn {
+            background-color: red;      
+            color: white;               
+            width: 100%;                
+            padding: 10px;              
+            border: none;               
+            border-radius: 6px;         
+            font-weight: bold;          
+            cursor: pointer;            
+            transition: 0.3s;
+        }
+        .submit-btn:hover {
+            background-color: white;
+            color: black;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html">
+        <button class="home-btn">Home</button>
+    </a>
+
+    <div class="login-box">
+        <h2>Little login</h2>
+        <form id="loginForm">
+            <label>Username</label>
+            <input type="text" id="username" placeholder="Enter your Name." required>
+            
+            <label>Password</label>
+            <input type="password" id="myPassword" placeholder="Enter your password" required>
+            
+            <button type="submit" class="submit-btn">
+                Let's Go
+            </button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            event.preventDefault(); 
+            var nameInput = document.getElementById('username').value; 
+            var passwordInput = document.getElementById('myPassword').value;
+            
+            if (nameInput === "little" && passwordInput === "6127") {
+                alert("Success! Welcome Back Little. Access Granted.");
+                window.location.href = "main.html"; 
+            } else {
+                alert("❌ Galat Naam ya Password! Please sahi details enter karein.");
+            }
+        });
+    </script>
+
+</body>
+</html>

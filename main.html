@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Little World - Main Control Panel</title>
+    <style>
+        /* 1. BACKGROUND & LAYOUT SETUP */
+        body {
+            background-image: url(https://images.unsplash.com/photo-1783327898796-aaa7a3a10b2d?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHwyN3x8fGVufDB8fHx8fA%3D%3D);
+            background-size: cover;        
+            background-position: center;   
+            background-attachment: fixed; 
+            font-family: 'Arial Black', Gadget, sans-serif;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 2. GLOWING CYAN HEADER TITLE */
+        .main-title {
+            color: #66fcf1; 
+            font-size: 42px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            text-shadow: 0 0 15px rgba(102, 252, 241, 0.6);
+            margin-bottom: 30px;
+        }
+
+        /* 3. BUTTONS PANEL CONTAINER */
+        .control-panel {
+            display: flex;
+            flex-direction: column; 
+            gap: 20px;              
+            width: 320px;
+        }
+
+        /* Base Design for All Buttons */
+        .panel-btn {
+            background-color: rgba(11, 12, 16, 0.85); /* Black transparent shisha look */
+            color: #fff;
+            font-size: 16px;
+            font-weight: bold;
+            padding: 15px;
+            border: 2px solid #1f2833; 
+            border-radius: 4px;        
+            cursor: pointer;
+            transition: 0.4s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        /* 4. SEPARATE RGB HOVER GLOW EFFECTS */
+        
+        /* Button 1: Cyan Glow */
+        .btn-cyan:hover {
+            border-color: #66fcf1;
+            color: #66fcf1;
+            box-shadow: 0px 0px 20px rgba(102, 252, 241, 0.5);
+            transform: translateY(-3px); 
+        }
+
+        /* Button 2: Purple Glow */
+        .btn-purple:hover {
+            border-color: #9d4edd;
+            color: #9d4edd;
+            box-shadow: 0px 0px 20px rgba(157, 78, 221, 0.5);
+            transform: translateY(-3px);
+        }
+
+        /* Button 3: Red Glow */
+        .btn-red:hover {
+            border-color: #ff0000;
+            color: #ff0000;
+            box-shadow: 0px 0px 20px rgba(255, 0, 0, 0.5);
+            transform: translateY(-3px);
+        }
+
+        /* 5. LOGOUT BUTTON (Top Left corner) */
+        .logout-btn {
+            background-color: #ff0000;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            transition: 0.3s;
+        }
+        .logout-btn:hover {
+            background-color: white;
+            color: red;
+            box-shadow: 0px 0px 15px rgba(255, 0, 0, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Logout Button -->
+    <a href="index.html">
+        <button class="logout-btn">← Log Out</button>
+    </a>
+
+    <!-- Main Page Heading -->
+    <h1 class="main-title">LITTLE PANEL</h1>
+
+    <!-- Control Panel Group Section (Alerts Removed & Links Fixed) -->
+    <div class="control-panel">
+        
+        <!-- Button 1: Connected to secret.html -->
+        <a href="secret.html" style="text-decoration: none;">
+            <button class="panel-btn btn-cyan" style="width: 100%;">
+                📁 Secret Files
+            </button>
+        </a>
+
+        <!-- Button 2: Connected to specs.html -->
+        <a href="specs.html" style="text-decoration: none;">
+            <button class="panel-btn btn-purple" style="width: 100%;">
+                🏆 My Gaming Feats
+            </button>
+        </a>
+
+        <!-- Button 3: Connected to links.html -->
+        <a href="links.html" style="text-decoration: none;">
+            <button class="panel-btn btn-red" style="width: 100%;">
+                💬 Private Links
+            </button>
+        </a>
+
+    </div>
+
+</body>
+</html>
